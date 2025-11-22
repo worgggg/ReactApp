@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Практика 19 — Функциональные компоненты</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 22px; }
+    .app { max-width: 1000px; margin: 0 auto; }
+    .header { margin-bottom: 18px; }
+    .header h1 { margin: 0 0 6px; font-size: 28px; }
+    .header p { margin: 0; color: #666; }
+    .wrapper { padding: 12px; background:#f7f7f7; border-radius: 10px; }
+    .cards { display: flex; flex-wrap: wrap; gap: 20px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; max-width: 320px; flex: 1 1 280px; }
+    .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; }
+    .card h3 { margin: 12px 0 6px; font-size: 20px; }
+    .card p { margin: 0 0 10px; color: #555; }
+    .price { font-weight: 700; }
+    .stock { margin-top: 6px; font-size: 14px; }
+    .stock--out { color: #b00020; font-weight: 700; }
+    code.inline { background:#f1f1f1; padding:0 4px; border-radius:3px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Подключаем React -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    // Ваш код на React будет здесь
+
+    function ProductCard({ title, description, price, image, inStock }) {
+      return (
+        <div className="card">
+          <img src={image} alt={title} />
+          <h3>{title}</h3>
+          <p>{description}</p>
+
+          {}
+          {inStock ? (
+            <span className="stock">В наличии</span>
+          ) : (
+            <span className="stock stock--out">Нет в наличии</span>
+          )}
+
+          <div className="price">{price}</div>
+        </div>
+      );
+    }
+
+    const ExampleOne = (
+      <ProductCard
+        title="Наушники"
+        description="Беспроводные наушники с шумоподавлением"
+        price="5990 руб."
+        image="https://via.placeholder.com/300x150?text=Наушники"
+        inStock={true}
+      />
+    );
+
+    const products = [
+      { id: 1, title: "Ноутбук",    description: "Мощный ультрабук",        price: "89 990 ₽", image: "https://avatars.mds.yandex.net/get-mpic/11824272/2a000001919350340d718f0933810ec0f81f/orig",    inStock: true  },
+      { id: 2, title: "Смартфон",   description: "Долгая автономность",     price: "39 990 ₽", image: "https://avatars.mds.yandex.net/i?id=596bf3250e3bfc7e0d1f4acc3d833cb1_l-4600894-images-thumbs&n=13",   inStock: false },
+      { id: 3, title: "Наушники",   description: "Беспроводные с ANC",      price: "5 990 ₽",  image: "https://avatars.mds.yandex.net/get-vertis-journal/4466156/1360x500_61.png_1748589551329/845x845",  inStock: true  },
+      { id: 4, title: "Смарт-часы", description: "Трекер сна и активности", price: "14 990 ₽", image: "https://avatars.mds.yandex.net/get-mpic/5209746/2a0000018e331ba393d68a9a9a10001aec0d/9hq", inStock: true  }
+    ];
+
+    function ProductList() {
+      return (
+        <div className="cards">
+          {products.map(p => (
+            <ProductCard
+              key={p.id}
+              title={p.title}
+              description={p.description}
+              price={p.price}
+              image={p.image}
+              inStock={p.inStock}
+            />
+          ))}
+        </div>
+      );
+    }
+
+    function Header({ title, subtitle }) {
+      return (
+        <header className="header">
+          <h1>{title}</h1>
+          {subtitle && <p>{subtitle}</p>}
+        </header>
+      );
+    }
+
+    function CardWrapper({ children }) {
+      return <div className="wrapper">{children}</div>;
+    }
+
+    function App() {
+      return (
+        <div className="app">
+          <Header
+            title="Каталог товаров"
+            subtitle="Практика 19: функц. компоненты, props, списки, условный рендеринг"
+          />
+
+          {}
+          <h2>Пример из задания</h2>
+          {ExampleOne}
+
+          {}
+          <h2>Список товаров</h2>
+          <CardWrapper>
+            <ProductList />
+          </CardWrapper>
+
+          <p style={{marginTop: 16, color: '#666', fontSize: 12}}>
+            В JSX используем <code class="inline">className</code> вместо <code class="inline">class</code>.
+          </p>
+        </div>
+      );
+    }
+
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
